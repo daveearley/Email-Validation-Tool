@@ -8,27 +8,28 @@ on:
 
 jobs:
   build:
-
-    strategy:
-      matrix:
-        php-version: ['7.4', '8.0']
-
     runs-on: ubuntu-latest
 
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ['8.5']
+
     steps:
-    - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
-    - name: "Install PHP with extensions"
-      uses: shivammathur/setup-php@v2
-      with:
-        coverage: "none"
-        php-version: ${{ matrix.php-version }}
+      - name: Install PHP with extensions
+        uses: shivammathur/setup-php@v2
+        with:
+          extensions: intl
+          coverage: none
+          php-version: ${{ matrix.php-version }}
 
-    - name: Validate composer.json and composer.lock
-      run: composer validate
+      - name: Validate composer.json and composer.lock
+        run: composer validate
 
-    - name: Install dependencies
-      run: composer install --prefer-dist --no-progress --no-suggest
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction
 
-    - name: Run test suite
-      run: ./vendor/bin/phpunit
+      - name: Run test suite
+        run: vendor/bin/phpunit
