@@ -9,7 +9,7 @@ class ValidationResultsTest extends TestCase
 {
     private ValidationResults $validationResults;
 
-    public function testAddResult(): void
+    public function testReturnsArray(): void
     {
         $this->validationResults->addResult('a-key', 'a-value');
         $actual = $this->validationResults->asArray();
@@ -20,13 +20,13 @@ class ValidationResultsTest extends TestCase
         $this->assertSame($expected, $actual);
     }
 
-    public function testReturnsJson()
+    public function testReturnsJson(): void
     {
         $this->validationResults->addResult('a-key', 'a-value');
         $actual = $this->validationResults->asJson();
         $expected = json_encode([
             'a-key' => 'a-value'
-        ]);
+        ], JSON_THROW_ON_ERROR);
 
         $this->assertSame($expected, $actual);
     }
@@ -34,9 +34,11 @@ class ValidationResultsTest extends TestCase
     public function testHasResults(): void
     {
         $validationResults = new ValidationResults();
+
         $this->assertFalse($validationResults->hasResults());
 
         $validationResults->addResult('a-key', 'a-value');
+
         $this->assertTrue($validationResults->hasResults());
     }
 
