@@ -1,6 +1,6 @@
 {
   "name": "daveearley/daves-email-validation-tool",
-  "description": "An easy to use, accurate-ish & extensible email validation library for PHP 7+",
+  "description": "An easy to use, accurate-ish & extensible email validation library for PHP 8.5+",
   "type": "library",
   "keywords": [
     "email validation",
@@ -10,18 +10,25 @@
     "disposable email check"
   ],
   "require": {
-    "php": ">=7.4",
+    "php": "^8.5",
     "ext-json": "*"
   },
   "require-dev": {
-    "mockery/mockery": "^1.3",
-    "phpunit/phpunit": "^9.3"
+    "mockery/mockery": "^1.6",
+    "phpunit/phpunit": "^13.0"
+  },
+  "suggest": {
+    "ext-intl": "Recommended for Unicode/IDN email domain normalization"
   },
   "license": "MIT",
   "autoload": {
     "psr-4": {
-      "EmailValidation\\": "src/",
-      "EmailValidation\\Tests\\": "tests"
+      "EmailValidation\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "EmailValidation\\Tests\\": "tests/"
     }
   },
   "authors": [
@@ -31,11 +38,12 @@
     }
   ],
   "scripts": {
-    "update-data-files":  [
+    "update-data-files": [
       "(cd scripts && ./update-disposable-email-providers.php)",
       "(cd scripts && ./update-top-level-domains.php)"
     ],
     "post-install-cmd": "@update-data-files",
-    "post-update-cmd": "@update-data-files"
+    "post-update-cmd": "@update-data-files",
+    "test": "phpunit"
   }
 }
