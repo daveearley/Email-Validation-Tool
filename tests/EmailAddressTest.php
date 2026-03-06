@@ -9,9 +9,10 @@ class EmailAddressTest extends TestCase
 {
     private const VALID_TEST_EMAIL = 'dave@gmail.com';
     private const INVALID_TEST_EMAIL = 'dave----gmail.com';
+    private const SUBDOMAIN_TEST_EMAIL = 'dave@mail.example.co.uk';
+    private const PUNYCODE_TEST_EMAIL = 'dave@xn--e1afmkfd.xn--p1ai';
 
     private EmailAddress $validEmail;
-
     private EmailAddress $invalidEmail;
 
     public function testAsString(): void
@@ -27,6 +28,27 @@ class EmailAddressTest extends TestCase
     public function testGetTldPart(): void
     {
         $this->assertSame('com', $this->validEmail->getTopLevelDomainPart());
+    }
+
+    public function testGetTldPartForSubdomainHost(): void
+    {
+        $email = new EmailAddress(self::SUBDOMAIN_TEST_EMAIL);
+
+        $this->assertSame('uk', $email->getTopLevelDomainPart());
+    }
+
+    public function testGetHostPartForPunycodeDomain(): void
+    {
+        $email = new EmailAddress(self::PUNYCODE_TEST_EMAIL);
+
+        $this->assertSame('xn--e1afmkfd.xn--p1ai', $email->getHostPart());
+    }
+
+    public function testGetTldPartForPunycodeDomain(): void
+    {
+        $email = new EmailAddress(self::PUNYCODE_TEST_EMAIL);
+
+        $this->assertSame('xn--p1ai', $email->getTopLevelDomainPart());
     }
 
     public function testGetNamePart(): void
